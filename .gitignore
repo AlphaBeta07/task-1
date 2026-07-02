@@ -1,0 +1,68 @@
+# ── Python ───────────────────────────────────────────────────
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# ── Virtual environments ──────────────────────────────────────
+venv/
+.venv/
+env/
+
+# ── Model checkpoints (large binary) ─────────────────────────
+# Keep only best.pt — exclude intermediate epoch checkpoints
+training_output/**/epoch*.pt
+training_output/**/last.pt
+# Uncomment below to also exclude best.pt from git:
+# training_output/**/best.pt
+
+# ── Base pretrained weights ───────────────────────────────────
+yolov8n.pt
+yolov8s.pt
+yolov8m.pt
+yolov8l.pt
+yolo11n.pt
+yolo11s.pt
+yolo11m.pt
+*.pt
+# Exception: allow best.pt
+!training_output/**/best.pt
+
+# ── Large dataset ZIPs ────────────────────────────────────────
+*.zip
+
+# ── Raw dataset images (large) ────────────────────────────────
+# Uncomment if you don't want images in git (use git-lfs instead):
+# combined_dataset/
+# RuralEO/
+# UrbanEO/
+
+# ── Videos ───────────────────────────────────────────────────
+*.mp4
+*.avi
+*.mov
+*.mkv
+
+# ── IDE / OS ──────────────────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+
+# ── Jupyter ───────────────────────────────────────────────────
+.ipynb_checkpoints/
+*.ipynb
+
+# ── Temp / debug scripts ─────────────────────────────────────
+falcon_*.py
+falcon_poll_session.py
+
+# ── Logs ─────────────────────────────────────────────────────
+*.log
+runs/

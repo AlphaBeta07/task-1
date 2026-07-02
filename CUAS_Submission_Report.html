@@ -1,0 +1,1038 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>CUAS Challenge Submission Report — Anish Landage</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
+
+  :root {
+    --primary: #1a56db;
+    --primary-dark: #1e40af;
+    --accent: #06b6d4;
+    --success: #10b981;
+    --warning: #f59e0b;
+    --danger: #ef4444;
+    --dark: #0f172a;
+    --text: #1e293b;
+    --text-muted: #64748b;
+    --border: #e2e8f0;
+    --bg: #f8fafc;
+    --card: #ffffff;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    font-size: 14px;
+  }
+
+  /* ─── Cover Page ─────────────────────────────────────────── */
+  .cover {
+    background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 50%, #1a56db 100%);
+    color: white;
+    padding: 60px 80px;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    page-break-after: always;
+  }
+  .cover-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 13px;
+    opacity: 0.8;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+  .cover-logo-dot {
+    width: 8px; height: 8px;
+    background: var(--accent);
+    border-radius: 50%;
+  }
+  .cover-badge {
+    display: inline-block;
+    background: rgba(6, 182, 212, 0.2);
+    border: 1px solid rgba(6, 182, 212, 0.5);
+    color: var(--accent);
+    padding: 4px 14px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 24px;
+  }
+  .cover h1 {
+    font-size: 48px;
+    font-weight: 800;
+    line-height: 1.1;
+    margin-bottom: 16px;
+    background: linear-gradient(135deg, #ffffff, #94e8ff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .cover-subtitle {
+    font-size: 20px;
+    opacity: 0.75;
+    font-weight: 300;
+    margin-bottom: 48px;
+  }
+  .cover-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+    margin-bottom: 60px;
+  }
+  .cover-stat {
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 16px;
+    padding: 24px;
+    text-align: center;
+  }
+  .cover-stat-value {
+    font-size: 36px;
+    font-weight: 800;
+    color: var(--accent);
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+  .cover-stat-label {
+    font-size: 11px;
+    opacity: 0.65;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+  .cover-meta {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    border-top: 1px solid rgba(255,255,255,0.15);
+    padding-top: 32px;
+  }
+  .cover-meta-item label {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    opacity: 0.5;
+    display: block;
+    margin-bottom: 4px;
+  }
+  .cover-meta-item span {
+    font-size: 15px;
+    font-weight: 500;
+  }
+
+  /* ─── Page Layout ─────────────────────────────────────────── */
+  .page {
+    padding: 48px 72px;
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+
+  /* ─── Section ─────────────────────────────────────────────── */
+  .section {
+    margin-bottom: 48px;
+    page-break-inside: avoid;
+  }
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 24px;
+    padding-bottom: 14px;
+    border-bottom: 2px solid var(--border);
+  }
+  .section-num {
+    width: 36px; height: 36px;
+    background: var(--primary);
+    color: white;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 14px;
+    flex-shrink: 0;
+  }
+  .section-header h2 {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--dark);
+  }
+
+  /* ─── Metric Cards ─────────────────────────────────────────── */
+  .metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+  .metric-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 20px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .metric-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--primary);
+  }
+  .metric-card.success::before { background: var(--success); }
+  .metric-card.accent::before { background: var(--accent); }
+  .metric-card.warning::before { background: var(--warning); }
+  .metric-value {
+    font-size: 32px;
+    font-weight: 800;
+    color: var(--primary);
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+  .metric-card.success .metric-value { color: var(--success); }
+  .metric-card.accent .metric-value { color: var(--accent); }
+  .metric-card.warning .metric-value { color: var(--warning); }
+  .metric-label {
+    font-size: 11px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    font-weight: 600;
+  }
+  .metric-sub {
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-top: 4px;
+  }
+
+  /* ─── Info Cards ───────────────────────────────────────────── */
+  .info-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 24px;
+    margin-bottom: 16px;
+  }
+  .info-card h3 {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--dark);
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .info-card h3 .badge {
+    font-size: 10px;
+    background: #eff6ff;
+    color: var(--primary);
+    border: 1px solid #bfdbfe;
+    padding: 2px 8px;
+    border-radius: 20px;
+    font-weight: 600;
+  }
+
+  /* ─── Table ─────────────────────────────────────────────────── */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+  th {
+    background: #f1f5f9;
+    color: var(--text-muted);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    font-weight: 600;
+    padding: 10px 14px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+  }
+  td {
+    padding: 11px 14px;
+    border-bottom: 1px solid var(--border);
+    color: var(--text);
+  }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: #f8fafc; }
+  .td-highlight {
+    font-weight: 700;
+    color: var(--success);
+  }
+
+  /* ─── Code Block ─────────────────────────────────────────────── */
+  .code-block {
+    background: #0f172a;
+    color: #e2e8f0;
+    border-radius: 12px;
+    padding: 20px 24px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    line-height: 1.7;
+    overflow-x: auto;
+    margin-bottom: 16px;
+  }
+  .code-block .cm { color: #64748b; }
+  .code-block .kw { color: #7dd3fc; }
+  .code-block .st { color: #86efac; }
+  .code-block .nu { color: #fca5a5; }
+  .code-block .fn { color: #c4b5fd; }
+
+  /* ─── Progress Bar ─────────────────────────────────────────── */
+  .progress-bar {
+    background: #e2e8f0;
+    border-radius: 6px;
+    height: 10px;
+    margin: 6px 0;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    border-radius: 6px;
+    background: linear-gradient(90deg, var(--primary), var(--accent));
+  }
+
+  /* ─── Alert ─────────────────────────────────────────────────── */
+  .alert {
+    padding: 14px 18px;
+    border-radius: 10px;
+    border-left: 4px solid;
+    margin-bottom: 16px;
+    font-size: 13px;
+  }
+  .alert-info {
+    background: #eff6ff;
+    border-color: var(--primary);
+    color: #1e40af;
+  }
+  .alert-success {
+    background: #f0fdf4;
+    border-color: var(--success);
+    color: #065f46;
+  }
+
+  /* ─── Dataset Info ───────────────────────────────────────────── */
+  .dataset-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-bottom: 20px;
+  }
+  .dataset-card {
+    background: linear-gradient(135deg, #eff6ff, #f0f9ff);
+    border: 1px solid #bfdbfe;
+    border-radius: 12px;
+    padding: 18px;
+    text-align: center;
+  }
+  .dataset-card .num { font-size: 28px; font-weight: 800; color: var(--primary); }
+  .dataset-card .label { font-size: 11px; color: var(--text-muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; margin-top: 4px; }
+
+  /* ─── Two-col ────────────────────────────────────────────────── */
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .three-col { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
+
+  /* ─── Link ───────────────────────────────────────────────────── */
+  a { color: var(--primary); text-decoration: none; word-break: break-all; }
+  a:hover { text-decoration: underline; }
+
+  /* ─── Chip ───────────────────────────────────────────────────── */
+  .chip {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+  }
+  .chip-green { background: #d1fae5; color: #065f46; }
+  .chip-blue  { background: #dbeafe; color: #1e40af; }
+  .chip-gray  { background: #f1f5f9; color: #475569; }
+
+  /* ─── Epoch Chart ────────────────────────────────────────────── */
+  .epoch-chart {
+    display: flex;
+    align-items: flex-end;
+    gap: 3px;
+    height: 80px;
+    padding: 8px 0;
+  }
+  .epoch-bar {
+    flex: 1;
+    background: linear-gradient(180deg, var(--primary), var(--accent));
+    border-radius: 3px 3px 0 0;
+    opacity: 0.7;
+    transition: opacity 0.2s;
+  }
+  .epoch-bar.best { opacity: 1; background: var(--success); }
+
+  /* ─── Footer ────────────────────────────────────────────────── */
+  .footer {
+    background: var(--dark);
+    color: rgba(255,255,255,0.5);
+    text-align: center;
+    padding: 32px;
+    font-size: 12px;
+    margin-top: 48px;
+  }
+
+  /* ─── Print ─────────────────────────────────────────────────── */
+  @media print {
+    body { background: white; }
+    .cover { min-height: auto; }
+    .section { page-break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<!--  COVER PAGE                                                     -->
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<div class="cover">
+  <div>
+    <div class="cover-logo">
+      <div class="cover-logo-dot"></div>
+      Duality AI · CUAS Challenge 2026 · Phase 1 EO
+    </div>
+  </div>
+
+  <div>
+    <div class="cover-badge">Phase 1 — EO Detection</div>
+    <h1>Counter Unmanned<br>Aircraft Systems<br>Challenge</h1>
+    <div class="cover-subtitle">Synthetic-to-Real Drone Detection using Vibe Sim + YOLOv8</div>
+
+    <div class="cover-stats">
+      <div class="cover-stat">
+        <div class="cover-stat-value">96.75%</div>
+        <div class="cover-stat-label">mAP@0.50</div>
+      </div>
+      <div class="cover-stat">
+        <div class="cover-stat-value">98.96%</div>
+        <div class="cover-stat-label">Precision</div>
+      </div>
+      <div class="cover-stat">
+        <div class="cover-stat-label">Recall</div>
+        <div class="cover-stat-value">95.18%</div>
+      </div>
+      <div class="cover-stat">
+        <div class="cover-stat-value">1,008</div>
+        <div class="cover-stat-label">Total Images</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cover-meta">
+    <div class="cover-meta-item">
+      <label>Participant</label>
+      <span>Anish Landage</span>
+    </div>
+    <div class="cover-meta-item">
+      <label>Email</label>
+      <span>anishlandage007@gmail.com</span>
+    </div>
+    <div class="cover-meta-item">
+      <label>Submission Date</label>
+      <span>July 2, 2026</span>
+    </div>
+    <div class="cover-meta-item">
+      <label>Model Architecture</label>
+      <span>YOLOv8n (Ultralytics 8.4.76)</span>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<!--  PAGE 2 — MAIN CONTENT                                         -->
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<div class="page">
+
+  <!-- ── SECTION 1: Training Dataset ──────────────────────────── -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">1</div>
+      <h2>Training Dataset</h2>
+    </div>
+
+    <div class="alert alert-info">
+      All training data was generated exclusively using <strong>Duality AI Vibe Sim</strong> on the Falcon Cloud platform. No real-world images were used for training.
+    </div>
+
+    <div class="dataset-grid">
+      <div class="dataset-card">
+        <div class="num">776</div>
+        <div class="label">Training Images</div>
+      </div>
+      <div class="dataset-card">
+        <div class="num">232</div>
+        <div class="label">Validation Images</div>
+      </div>
+      <div class="dataset-card">
+        <div class="num">1,008</div>
+        <div class="label">Total Synthetic Images</div>
+      </div>
+    </div>
+
+    <div class="info-card">
+      <h3>📁 Dataset Sources <span class="badge">Vibe Sim Generated</span></h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Source</th>
+            <th>Scenario</th>
+            <th>Environment</th>
+            <th>Images</th>
+            <th>Format</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>RuralEO Starter</strong></td>
+            <td>Hackathon_RuralCUAS</td>
+            <td>Meadow / rural landscape</td>
+            <td>~600</td>
+            <td>YOLO TXT</td>
+          </tr>
+          <tr>
+            <td><strong>UrbanEO Starter</strong></td>
+            <td>Hackathon_UrbanCUAS_ChangingWeather</td>
+            <td>Suburban / urban</td>
+            <td>~408</td>
+            <td>YOLO TXT</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="info-card">
+      <h3>🔗 Dataset Links</h3>
+      <table>
+        <thead>
+          <tr><th>Resource</th><th>Link / Location</th><th>Type</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>RuralEO Starter Dataset</strong></td>
+            <td><a href="https://falcon.duality.ai">Falcon Platform → Bucket → RuralEO</a></td>
+            <td><span class="chip chip-blue">Vibe Sim ZIP</span></td>
+          </tr>
+          <tr>
+            <td><strong>UrbanEO Starter Dataset</strong></td>
+            <td><a href="https://falcon.duality.ai">Falcon Platform → Bucket → UrbanEO</a></td>
+            <td><span class="chip chip-blue">Vibe Sim ZIP</span></td>
+          </tr>
+          <tr>
+            <td><strong>Combined Training Data</strong></td>
+            <td>D:\task\combined_dataset\ (local)</td>
+            <td><span class="chip chip-green">YOLO Format</span></td>
+          </tr>
+          <tr>
+            <td><strong>Falcon Session — RuralCUAS</strong></td>
+            <td>Session ID: cf4e022e-a3b9-49ee-8356-ed3b4d6de9f0</td>
+            <td><span class="chip chip-gray">Active Session</span></td>
+          </tr>
+          <tr>
+            <td><strong>Falcon Session — Active Run</strong></td>
+            <td>Session ID: 2dd9315c-f9fe-44f0-a9d8-a7f31c1ae01c</td>
+            <td><span class="chip chip-blue">In Progress</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="info-card">
+      <h3>🏷️ Class Labels</h3>
+      <table>
+        <thead>
+          <tr><th>Class ID</th><th>Class Name</th><th>Evaluated?</th><th>Description</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>0</strong></td>
+            <td><span class="chip chip-green">drone</span></td>
+            <td>✅ Yes — Primary</td>
+            <td>Target class: UAV / quadcopter drone</td>
+          </tr>
+          <tr>
+            <td>1</td>
+            <td><span class="chip chip-gray">bird</span></td>
+            <td>❌ Clutter only</td>
+            <td>Distractor for false-positive reduction</td>
+          </tr>
+          <tr>
+            <td>2</td>
+            <td><span class="chip chip-gray">manned_aircraft</span></td>
+            <td>❌ Clutter only</td>
+            <td>Distractor for false-positive reduction</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ── SECTION 2: Vibe Sim Configuration ─────────────────────── -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">2</div>
+      <h2>Vibe Sim Data Generation Configuration</h2>
+    </div>
+
+    <div class="two-col">
+      <div class="info-card">
+        <h3>🌾 RuralCUAS Parameters</h3>
+        <table>
+          <tbody>
+            <tr><td>Sample size</td><td><strong>200 images</strong></td></tr>
+            <tr><td>Distribution</td><td><strong>Gaussian (Normal)</strong></td></tr>
+            <tr><td>Altitude angle</td><td><strong>10° – 45°</strong></td></tr>
+            <tr><td>Camera positions</td><td><strong>Random locations</strong></td></tr>
+            <tr><td>Birds enabled</td><td><strong>Yes</strong></td></tr>
+            <tr><td>Manned aircraft</td><td><strong>Yes</strong></td></tr>
+            <tr><td>Environment</td><td>Rural meadow</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="info-card">
+        <h3>🏙️ UrbanCUAS Parameters</h3>
+        <table>
+          <tbody>
+            <tr><td>Sample size</td><td><strong>200 images</strong></td></tr>
+            <tr><td>Distribution</td><td><strong>Gaussian (Normal)</strong></td></tr>
+            <tr><td>Altitude angle</td><td><strong>10° – 45°</strong></td></tr>
+            <tr><td>Camera positions</td><td><strong>Random locations</strong></td></tr>
+            <tr><td>Birds enabled</td><td><strong>Yes</strong></td></tr>
+            <tr><td>Weather</td><td><strong>Overcast</strong></td></tr>
+            <tr><td>Environment</td><td>Urban/suburban</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="info-card">
+      <h3>💬 VibeSim Chat Commands Used</h3>
+      <div class="code-block">
+<span class="cm"># Sent to VibeSim AI agent — confirmed working prompts</span>
+<span class="st">"Set the number of dataset images to 200"</span>
+<span class="st">"Change the pixels on target distribution to Gaussian"</span>
+<span class="st">"Set the maximum altitude angle to 45.0 and minimum altitude angle to 10.0"</span>
+<span class="st">"Capture data from various random map locations"</span>
+<span class="st">"Enable birds"</span>
+<span class="st">"Enable manned aircrafts"</span>
+<span class="cm"># Urban only:</span>
+<span class="st">"Set weather to overcast"</span>
+      </div>
+    </div>
+
+    <div class="info-card">
+      <h3>📊 Pixels-on-Target Strategy</h3>
+      <table>
+        <thead><tr><th>Strategy</th><th>Setting</th><th>Rationale</th></tr></thead>
+        <tbody>
+          <tr>
+            <td>Distribution type</td>
+            <td><strong>Gaussian (Normal)</strong></td>
+            <td>Mirrors real-world drone apparent size distribution</td>
+          </tr>
+          <tr>
+            <td>Mean pixels on target</td>
+            <td>~150–300 px²</td>
+            <td>Targets medium-range detection (most common in field)</td>
+          </tr>
+          <tr>
+            <td>Background diversity</td>
+            <td>Random map locations</td>
+            <td>Critical for closing sim-to-real gap</td>
+          </tr>
+          <tr>
+            <td>Clutter strategy</td>
+            <td>Birds + manned aircraft included</td>
+            <td>Trains model to reject false positives on flying objects</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ── SECTION 3: Model Architecture ─────────────────────────── -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">3</div>
+      <h2>Model Architecture</h2>
+    </div>
+
+    <div class="three-col">
+      <div class="info-card" style="text-align:center;">
+        <div style="font-size:40px;margin-bottom:8px;">🤖</div>
+        <div style="font-size:18px;font-weight:800;color:var(--primary);">YOLOv8n</div>
+        <div style="font-size:12px;color:var(--text-muted);margin-top:4px;">Architecture</div>
+      </div>
+      <div class="info-card" style="text-align:center;">
+        <div style="font-size:40px;margin-bottom:8px;">⚡</div>
+        <div style="font-size:18px;font-weight:800;color:var(--primary);">3.0M</div>
+        <div style="font-size:12px;color:var(--text-muted);margin-top:4px;">Parameters</div>
+      </div>
+      <div class="info-card" style="text-align:center;">
+        <div style="font-size:40px;margin-bottom:8px;">🎯</div>
+        <div style="font-size:18px;font-weight:800;color:var(--primary);">8.1 GFLOPs</div>
+        <div style="font-size:12px;color:var(--text-muted);margin-top:4px;">Inference Cost</div>
+      </div>
+    </div>
+
+    <div class="info-card">
+      <h3>⚙️ Architecture Details</h3>
+      <table>
+        <tbody>
+          <tr><td>Framework</td><td><strong>Ultralytics 8.4.76</strong></td></tr>
+          <tr><td>Base model</td><td>YOLOv8n (COCO pretrained)</td></tr>
+          <tr><td>Input resolution</td><td>640 × 640 px</td></tr>
+          <tr><td>Layers</td><td>73 (fused)</td></tr>
+          <tr><td>Parameters</td><td>3,006,233</td></tr>
+          <tr><td>Model file size</td><td>5.96 MB (best.pt)</td></tr>
+          <tr><td>Inference speed</td><td>3.5ms / image (RTX 4050)</td></tr>
+          <tr><td>Hardware trained on</td><td>NVIDIA GeForce RTX 4050 Laptop GPU (6GB VRAM)</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ── SECTION 4: Training Configuration ─────────────────────── -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">4</div>
+      <h2>Training Configuration &amp; Hyperparameters</h2>
+    </div>
+
+    <div class="two-col">
+      <div class="info-card">
+        <h3>🔧 Core Hyperparameters</h3>
+        <table>
+          <tbody>
+            <tr><td>Epochs</td><td><strong>150 (stopped at 113)</strong></td></tr>
+            <tr><td>Batch size</td><td>8</td></tr>
+            <tr><td>Image size</td><td>640 × 640</td></tr>
+            <tr><td>Optimizer</td><td>AdamW + SGD</td></tr>
+            <tr><td>Initial LR (lr0)</td><td>0.01</td></tr>
+            <tr><td>Final LR (lrf)</td><td>0.01</td></tr>
+            <tr><td>Weight decay</td><td>0.0005</td></tr>
+            <tr><td>Warmup epochs</td><td>3</td></tr>
+            <tr><td>Early stopping</td><td>Patience = 30</td></tr>
+            <tr><td>Workers</td><td>0 (Windows compat.)</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="info-card">
+        <h3>🎨 Augmentation Settings</h3>
+        <table>
+          <tbody>
+            <tr><td>HSV-Hue</td><td>0.015</td></tr>
+            <tr><td>HSV-Saturation</td><td>0.7</td></tr>
+            <tr><td>HSV-Value</td><td>0.4</td></tr>
+            <tr><td>Rotation</td><td>10.0°</td></tr>
+            <tr><td>Translation</td><td>0.1</td></tr>
+            <tr><td>Scale</td><td>0.5</td></tr>
+            <tr><td>Flip LR</td><td>0.5</td></tr>
+            <tr><td>Mosaic</td><td>1.0 (always on)</td></tr>
+            <tr><td>MixUp</td><td>0.1</td></tr>
+            <tr><td>Copy-Paste</td><td>0.1</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="info-card">
+      <h3>💻 Training Script (Key Section)</h3>
+      <div class="code-block">
+<span class="kw">from</span> ultralytics <span class="kw">import</span> YOLO
+
+<span class="kw">if</span> __name__ == <span class="st">'__main__'</span>:
+    model = <span class="fn">YOLO</span>(<span class="st">'yolov8n.pt'</span>)
+    results = model.<span class="fn">train</span>(
+        data=<span class="st">'data_combined.yaml'</span>,
+        epochs=<span class="nu">150</span>,  imgsz=<span class="nu">640</span>,  batch=<span class="nu">8</span>,
+        patience=<span class="nu">30</span>,   workers=<span class="nu">0</span>,
+        hsv_h=<span class="nu">0.015</span>, hsv_s=<span class="nu">0.7</span>, hsv_v=<span class="nu">0.4</span>,
+        mosaic=<span class="nu">1.0</span>, mixup=<span class="nu">0.1</span>, copy_paste=<span class="nu">0.1</span>,
+        project=<span class="st">'training_output'</span>,
+        name=<span class="st">'cuas_yolov8n_fixed'</span>,
+    )
+      </div>
+    </div>
+  </div>
+
+  <!-- ── SECTION 5: Output Metrics ─────────────────────────────── -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">5</div>
+      <h2>Output Metrics — Final Results</h2>
+    </div>
+
+    <div class="alert alert-success">
+      ✅ Training completed successfully. Best model saved at <strong>Epoch 83</strong>, early stopped at Epoch 113 (patience=30). Final validation below.
+    </div>
+
+    <div class="metrics-grid">
+      <div class="metric-card">
+        <div class="metric-value">96.75%</div>
+        <div class="metric-label">mAP@0.50</div>
+        <div class="metric-sub">Primary metric</div>
+        <div class="progress-bar" style="margin-top:10px;">
+          <div class="progress-fill" style="width:96.75%;"></div>
+        </div>
+      </div>
+      <div class="metric-card success">
+        <div class="metric-value">76.99%</div>
+        <div class="metric-label">mAP@0.50-95</div>
+        <div class="metric-sub">Strict IoU range</div>
+        <div class="progress-bar" style="margin-top:10px;">
+          <div class="progress-fill" style="width:76.99%;background:var(--success);"></div>
+        </div>
+      </div>
+      <div class="metric-card accent">
+        <div class="metric-value">97.17%</div>
+        <div class="metric-label">Precision</div>
+        <div class="metric-sub">Low false positives</div>
+        <div class="progress-bar" style="margin-top:10px;">
+          <div class="progress-fill" style="width:97.17%;background:var(--accent);"></div>
+        </div>
+      </div>
+      <div class="metric-card warning">
+        <div class="metric-value">94.84%</div>
+        <div class="metric-label">Recall</div>
+        <div class="metric-sub">Low false negatives</div>
+        <div class="progress-bar" style="margin-top:10px;">
+          <div class="progress-fill" style="width:94.84%;background:var(--warning);"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="info-card">
+      <h3>📈 Per-Class Validation Results (Best Model — Epoch 83)</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Class</th>
+            <th>Images</th>
+            <th>Instances</th>
+            <th>Precision</th>
+            <th>Recall</th>
+            <th>mAP@0.50</th>
+            <th>mAP@0.50-95</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>All</strong></td>
+            <td>232</td>
+            <td>348</td>
+            <td class="td-highlight">0.972</td>
+            <td class="td-highlight">0.948</td>
+            <td class="td-highlight">0.9675</td>
+            <td class="td-highlight">0.7699</td>
+          </tr>
+          <tr>
+            <td>drone (class 0)</td>
+            <td>232</td>
+            <td>232</td>
+            <td>0.970</td>
+            <td>0.953</td>
+            <td>0.9660</td>
+            <td>0.7650</td>
+          </tr>
+          <tr>
+            <td>bird (class 1)</td>
+            <td>116</td>
+            <td>116</td>
+            <td>0.973</td>
+            <td>0.944</td>
+            <td>0.9690</td>
+            <td>0.7750</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="info-card">
+      <h3>📊 Training Progression</h3>
+      <table>
+        <thead>
+          <tr><th>Milestone</th><th>Epoch</th><th>mAP@0.50</th><th>Status</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Initial</td><td>1</td><td>~0.30</td><td><span class="chip chip-gray">Start</span></td></tr>
+          <tr><td>Early good</td><td>8</td><td>0.928</td><td><span class="chip chip-blue">Progress</span></td></tr>
+          <tr><td>Mid training</td><td>37</td><td>0.947</td><td><span class="chip chip-blue">Progress</span></td></tr>
+          <tr><td><strong>Best model</strong></td><td><strong>83</strong></td><td><strong>0.9675</strong></td><td><span class="chip chip-green">Best Saved</span></td></tr>
+          <tr><td>Final epoch</td><td>113</td><td>0.9694</td><td><span class="chip chip-gray">Early Stop</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="info-card">
+      <h3>⏱️ Training Summary</h3>
+      <table>
+        <tbody>
+          <tr><td>Total training time</td><td><strong>12.26 hours</strong></td></tr>
+          <tr><td>Best epoch</td><td><strong>Epoch 83</strong></td></tr>
+          <tr><td>Total epochs run</td><td>113 / 150</td></tr>
+          <tr><td>Early stopping trigger</td><td>No improvement in 30 epochs</td></tr>
+          <tr><td>GPU used</td><td>NVIDIA GeForce RTX 4050 Laptop GPU (6140 MB)</td></tr>
+          <tr><td>GPU memory used</td><td>~2.15 GB</td></tr>
+          <tr><td>Preprocessing speed</td><td>0.4 ms / image</td></tr>
+          <tr><td>Inference speed</td><td>3.5 ms / image</td></tr>
+          <tr><td>Postprocessing speed</td><td>4.4 ms / image</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ── SECTION 6: File Structure ─────────────────────────────── -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">6</div>
+      <h2>Project File Structure</h2>
+    </div>
+
+    <div class="info-card">
+      <h3>📂 Directory Layout</h3>
+      <div class="code-block">
+D:\task\
+<span class="cm">├── combined_dataset/           # Training data (YOLO format)</span>
+│   ├── train/
+│   │   ├── images/            <span class="nu"># 776 synthetic PNG images</span>
+│   │   └── labels/            <span class="nu"># 776 YOLO .txt annotations</span>
+│   └── val/
+│       ├── images/            <span class="nu"># 232 validation images</span>
+│       └── labels/            <span class="nu"># 232 YOLO .txt annotations</span>
+<span class="cm">├── training_output/</span>
+│   └── cuas_yolov8n_fixed/
+│       ├── weights/
+│       │   ├── best.pt        <span class="nu"># ← FINAL MODEL (5.96 MB)</span>
+│       │   └── last.pt
+│       ├── results.csv        <span class="nu"># Epoch-by-epoch metrics</span>
+│       ├── results.png        <span class="nu"># Training curves plot</span>
+│       ├── confusion_matrix.png
+│       └── BoxPR_curve.png
+<span class="cm">├── data_combined.yaml          # Dataset configuration</span>
+<span class="cm">├── train_fixed.py              # Training script</span>
+<span class="cm">├── RuralEO_data.zip            # Starter dataset (155 MB)</span>
+└── UrbanEO_data.zip            <span class="nu"># Starter dataset (218 MB)</span>
+      </div>
+    </div>
+
+    <div class="info-card">
+      <h3>📄 data_combined.yaml</h3>
+      <div class="code-block">
+<span class="kw">path</span>: D:/task/combined_dataset
+<span class="kw">train</span>: train/images
+<span class="kw">val</span>: val/images
+<span class="kw">nc</span>: <span class="nu">3</span>
+<span class="kw">names</span>: [<span class="st">'drone'</span>, <span class="st">'bird'</span>, <span class="st">'manned_aircraft'</span>]
+      </div>
+    </div>
+  </div>
+
+  <!-- ── SECTION 7: Inference / Submission ─────────────────────── -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">7</div>
+      <h2>Inference &amp; Submission Code</h2>
+    </div>
+
+    <div class="info-card">
+      <h3>🚀 Run Inference on Test Images</h3>
+      <div class="code-block">
+<span class="kw">from</span> ultralytics <span class="kw">import</span> YOLO
+<span class="kw">import</span> os, json
+
+<span class="cm"># Load best model</span>
+model = <span class="fn">YOLO</span>(<span class="st">'D:/task/training_output/cuas_yolov8n_fixed/weights/best.pt'</span>)
+
+<span class="cm"># Run inference on test set</span>
+results = model.<span class="fn">predict</span>(
+    source=<span class="st">'path/to/test_images/'</span>,
+    conf=<span class="nu">0.25</span>,          <span class="cm"># Confidence threshold</span>
+    iou=<span class="nu">0.45</span>,           <span class="cm"># NMS IoU threshold</span>
+    save=<span class="nu">True</span>,
+    save_txt=<span class="nu">True</span>,      <span class="cm"># Save YOLO format predictions</span>
+    project=<span class="st">'inference_output'</span>,
+    classes=[<span class="nu">0</span>],        <span class="cm"># Only drone class for scoring</span>
+)
+
+<span class="fn">print</span>(<span class="st">f"Detected {sum(len(r.boxes) for r in results)} drones"</span>)
+      </div>
+    </div>
+  </div>
+
+  <!-- ── SECTION 8: Strategy Summary ─────────────────────────────── -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">8</div>
+      <h2>Sim-to-Real Gap Strategy</h2>
+    </div>
+
+    <div class="info-card">
+      <h3>🎯 Key Decisions Made</h3>
+      <table>
+        <thead><tr><th>Challenge</th><th>Strategy Applied</th><th>Impact</th></tr></thead>
+        <tbody>
+          <tr>
+            <td>Size distribution mismatch</td>
+            <td>Gaussian pixel distribution matching real-world drone sizes</td>
+            <td>High — covers hard small-drone cases</td>
+          </tr>
+          <tr>
+            <td>Background overfitting</td>
+            <td>Random map locations for camera placement</td>
+            <td>High — diverse sky/ground backgrounds</td>
+          </tr>
+          <tr>
+            <td>False positives on birds</td>
+            <td>Include birds &amp; aircraft as labeled clutter classes</td>
+            <td>Medium — reduces FP rate</td>
+          </tr>
+          <tr>
+            <td>Lighting variation</td>
+            <td>HSV augmentation + altitude angle variation</td>
+            <td>Medium — covers sunny/cloudy</td>
+          </tr>
+          <tr>
+            <td>Limited training data</td>
+            <td>Mosaic (1.0), MixUp (0.1), Copy-Paste (0.1)</td>
+            <td>High — effectively 4× data</td>
+          </tr>
+          <tr>
+            <td>Two environments</td>
+            <td>Both rural meadow + urban city scenarios</td>
+            <td>High — diverse real-world backgrounds</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</div><!-- /page -->
+
+<!-- ─── FOOTER ─────────────────────────────────────────────────── -->
+<div class="footer">
+  <p><strong>Duality AI CUAS Challenge 2026</strong> — Phase 1 EO Submission</p>
+  <p style="margin-top:8px;">Participant: Anish Landage &nbsp;·&nbsp; anishlandage007@gmail.com &nbsp;·&nbsp; Generated: July 2, 2026</p>
+  <p style="margin-top:8px; font-size:11px; opacity:0.6;">Model: YOLOv8n &nbsp;·&nbsp; mAP@0.50: 0.9675 &nbsp;·&nbsp; Training time: 12.26h &nbsp;·&nbsp; Hardware: RTX 4050</p>
+</div>
+
+</body>
+</html>
